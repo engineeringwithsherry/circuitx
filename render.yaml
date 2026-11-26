@@ -1,0 +1,16 @@
+# Render Blueprint for CIRCUITX backend
+# Deploy this on https://render.com (free tier works)
+services:
+  - type: web
+    name: circuitx-backend
+    runtime: python
+    rootDir: backend
+    installCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RECOGNITION_PROVIDER
+        value: none
+      - key: PYTHON_VERSION
+        value: 3.12.0
