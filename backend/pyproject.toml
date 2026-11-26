@@ -1,0 +1,19 @@
+[project]
+name = "circuitx-backend"
+version = "2.0.0"
+description = "CIRCUITX mathematical solver and image recognition backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "sympy>=1.12",
+    "pydantic>=2.6",
+    "opencv-python-headless>=4.9",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
