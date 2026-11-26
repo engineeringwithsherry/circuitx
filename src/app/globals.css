@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* CIRCUITX engineering palette */
+  --color-cx-bg: #0B1120;
+  --color-cx-bg2: #111827;
+  --color-cx-sidebar: #0F172A;
+  --color-cx-accent: #38BDF8;
+  --color-cx-accent2: #06B6D4;
+  --color-cx-text: #F8FAFC;
+  --color-cx-text2: #94A3B8;
+  --color-cx-border: #263449;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* CIRCUITX dark theme — always-on engineering dark UI */
+  --background: #0B1120;
+  --foreground: #F8FAFC;
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #0F172A;
+  --popover-foreground: #F8FAFC;
+  --primary: #38BDF8;
+  --primary-foreground: #0B1120;
+  --secondary: #1E293B;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #06B6D4;
+  --accent-foreground: #0B1120;
+  --destructive: #EF4444;
+  --border: #263449;
+  --input: #263449;
+  --ring: #38BDF8;
+  --chart-1: #38BDF8;
+  --chart-2: #06B6D4;
+  --chart-3: #22D3EE;
+  --chart-4: #0EA5E9;
+  --chart-5: #0891B2;
+  --sidebar: #0F172A;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #38BDF8;
+  --sidebar-primary-foreground: #0B1120;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #263449;
+  --sidebar-ring: #38BDF8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+    background-color: #0B1120;
+    color: #F8FAFC;
+  }
+  body {
+    font-feature-settings: "ss01", "cv01", "cv02";
+  }
+}
+
+/* Engineering grid background utility */
+.cx-grid-bg {
+  background-color: #0B1120;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cx-grid-bg-fine {
+  background-color: #0B1120;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px, 12px 12px, 120px 120px, 120px 120px;
+}
+
+.cx-dot-bg {
+  background-color: #0B1120;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom scrollbar */
+.cx-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.cx-scroll::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+.cx-scroll::-webkit-scrollbar-thumb {
+  background: #263449;
+  border-radius: 4px;
+}
+.cx-scroll::-webkit-scrollbar-thumb:hover {
+  background: #38BDF8;
+}
+
+/* Subtle glow */
+.cx-glow {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15), 0 0 24px -6px rgba(56, 189, 248, 0.4);
+}
+.cx-text-glow {
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+}
+
+/* Mono technical font for values */
+.cx-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum", "zero";
+}
+
+/* Selection */
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #F8FAFC;
+}
+
+/* Animations */
+@keyframes cx-pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.cx-pulse-soft {
+  animation: cx-pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes cx-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.cx-scan-line {
+  animation: cx-scan 2s linear infinite;
+}
+
+/* KaTeX color override for dark theme */
+.katex {
+  color: #F8FAFC;
+}
+.katex .mord, .katex .mbin, .katex .mrel, .katex .mopen, .katex .mclose, .katex .mpunct {
+  color: #F8FAFC;
+}
+
+/* CIRCUITX form input */
+.cx-input {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid #263449;
+  background-color: #0B1120;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  color: #F8FAFC;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.cx-input:focus {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+.cx-input::placeholder {
+  color: #475569;
+}
